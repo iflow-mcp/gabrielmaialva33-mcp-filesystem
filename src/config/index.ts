@@ -35,7 +35,11 @@ const ConfigSchema = z.object({
       maxSize: z.number().positive().default(1000),
       ttlMs: z.number().positive().default(60000),
     })
-    .default({}),
+    .default({
+      enabled: true,
+      maxSize: 1000,
+      ttlMs: 60000,
+    }),
 
   // Metrics configuration
   metrics: z
@@ -43,7 +47,10 @@ const ConfigSchema = z.object({
       enabled: z.boolean().default(true),
       reportIntervalMs: z.number().positive().default(60000),
     })
-    .default({}),
+    .default({
+      enabled: true,
+      reportIntervalMs: 60000,
+    }),
 
   // Security settings
   security: z
@@ -55,7 +62,11 @@ const ConfigSchema = z.object({
       allowSymlinks: z.boolean().default(true),
       validateRealPath: z.boolean().default(true),
     })
-    .default({}),
+    .default({
+      maxFileSize: 10 * 1024 * 1024,
+      allowSymlinks: true,
+      validateRealPath: true,
+    }),
 })
 
 /**

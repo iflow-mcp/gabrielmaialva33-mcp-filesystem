@@ -21,7 +21,7 @@ export function getBashCommandToolSchema() {
       'Execute a bash command with detailed output and monitoring. ' +
       'Validates commands for safety and captures stdout, stderr, exit code, and timing information. ' +
       'Supports both interactive and non-interactive commands with timeout protection.',
-    inputSchema: zodToJsonSchema(BashCommandArgsSchema),
+    inputSchema: zodToJsonSchema(BashCommandArgsSchema as any),
   }
 }
 

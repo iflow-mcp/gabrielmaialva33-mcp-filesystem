@@ -78,7 +78,7 @@ export const BashExecuteArgsSchema = z.object({
     .optional()
     .default(30000)
     .describe('Maximum execution time in milliseconds (max 60s)'),
-  env: z.record(z.string()).optional().describe('Additional environment variables for the command'),
+  env: z.record(z.string(), z.string()).optional().describe('Additional environment variables for the command'),
 })
 
 // Schema for bash_pipe arguments
@@ -93,7 +93,7 @@ export const BashPipeArgsSchema = z.object({
     .optional()
     .default(30000)
     .describe('Maximum execution time in milliseconds (max 60s)'),
-  env: z.record(z.string()).optional().describe('Additional environment variables for the command'),
+  env: z.record(z.string(), z.string()).optional().describe('Additional environment variables for the command'),
 })
 
 /**

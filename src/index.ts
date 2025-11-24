@@ -239,7 +239,7 @@ async function runServer(config: Config) {
               'Handles various text encodings and provides detailed error messages ' +
               'if the file cannot be read. Use this tool when you need to examine ' +
               'the contents of a single file. Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(ReadFileArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(ReadFileArgsSchema as any) as ToolInput,
           },
           {
             name: 'read_multiple_files',
@@ -249,7 +249,7 @@ async function runServer(config: Config) {
               "or compare multiple files. Each file's content is returned with its " +
               "path as a reference. Failed reads for individual files won't stop " +
               'the entire operation. Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(ReadMultipleFilesArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(ReadMultipleFilesArgsSchema as any) as ToolInput,
           },
           {
             name: 'write_file',
@@ -257,7 +257,7 @@ async function runServer(config: Config) {
               'Create a new file or completely overwrite an existing file with new content. ' +
               'Use with caution as it will overwrite existing files without warning. ' +
               'Handles text content with proper encoding. Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(WriteFileArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(WriteFileArgsSchema as any) as ToolInput,
           },
           {
             name: 'edit_file',
@@ -265,7 +265,7 @@ async function runServer(config: Config) {
               'Make line-based edits to a text file. Each edit replaces exact line sequences ' +
               'with new content. Returns a git-style diff showing the changes made. ' +
               'Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(EditFileArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(EditFileArgsSchema as any) as ToolInput,
           },
           {
             name: 'create_directory',
@@ -274,7 +274,7 @@ async function runServer(config: Config) {
               'nested directories in one operation. If the directory already exists, ' +
               'this operation will succeed silently. Perfect for setting up directory ' +
               'structures for projects or ensuring required paths exist. Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(CreateDirectoryArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(CreateDirectoryArgsSchema as any) as ToolInput,
           },
           {
             name: 'list_directory',
@@ -283,7 +283,7 @@ async function runServer(config: Config) {
               'Results clearly distinguish between files and directories with [FILE] and [DIR] ' +
               'prefixes. This tool is essential for understanding directory structure and ' +
               'finding specific files within a directory. Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(ListDirectoryArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(ListDirectoryArgsSchema as any) as ToolInput,
           },
           {
             name: 'directory_tree',
@@ -292,7 +292,7 @@ async function runServer(config: Config) {
               "Each entry includes 'name', 'type' (file/directory), and 'children' for directories. " +
               'Files have no children array, while directories always have a children array (which may be empty). ' +
               'The output is formatted with 2-space indentation for readability. Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(DirectoryTreeArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(DirectoryTreeArgsSchema as any) as ToolInput,
           },
           {
             name: 'move_file',
@@ -301,7 +301,7 @@ async function runServer(config: Config) {
               'and rename them in a single operation. If the destination exists, the ' +
               'operation will fail. Works across different directories and can be used ' +
               'for simple renaming within the same directory. Both source and destination must be within allowed directories.',
-            inputSchema: zodToJsonSchema(MoveFileArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(MoveFileArgsSchema as any) as ToolInput,
           },
           {
             name: 'search_files',
@@ -311,7 +311,7 @@ async function runServer(config: Config) {
               'is case-insensitive and matches partial names. Returns full paths to all ' +
               "matching items. Great for finding files when you don't know their exact location. " +
               'Only searches within allowed directories.',
-            inputSchema: zodToJsonSchema(SearchFilesArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(SearchFilesArgsSchema as any) as ToolInput,
           },
           {
             name: 'get_file_info',
@@ -320,7 +320,7 @@ async function runServer(config: Config) {
               'information including size, creation time, last modified time, permissions, ' +
               'and type. This tool is perfect for understanding file characteristics ' +
               'without reading the actual content. Only works within allowed directories.',
-            inputSchema: zodToJsonSchema(GetFileInfoArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(GetFileInfoArgsSchema as any) as ToolInput,
           },
           {
             name: 'list_allowed_directories',
@@ -350,7 +350,7 @@ async function runServer(config: Config) {
               'Execute a system command with security restrictions. ' +
               'Validates commands for safety and provides detailed output. ' +
               'Limited to basic system operations with security checks.',
-            inputSchema: zodToJsonSchema(ExecuteCommandArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(ExecuteCommandArgsSchema as any) as ToolInput,
           },
           {
             name: 'bash_execute',
@@ -358,7 +358,7 @@ async function runServer(config: Config) {
               'Execute a Bash command directly with output capture. ' +
               'More flexible than execute_command but still with security restrictions. ' +
               'Allows for direct access to Bash functionality.',
-            inputSchema: zodToJsonSchema(BashExecuteArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(BashExecuteArgsSchema as any) as ToolInput,
           },
           {
             name: 'bash_pipe',
@@ -366,7 +366,7 @@ async function runServer(config: Config) {
               'Execute a sequence of Bash commands piped together. ' +
               'Allows for powerful command combinations with pipes. ' +
               'Results include both stdout and stderr.',
-            inputSchema: zodToJsonSchema(BashPipeArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(BashPipeArgsSchema as any) as ToolInput,
           },
           {
             name: 'curl_request',
@@ -374,7 +374,7 @@ async function runServer(config: Config) {
               'Execute a curl request to an external HTTP API. ' +
               'Allows specifying URL, method, headers, and data. ' +
               'Useful for integrating with external services via HTTP.',
-            inputSchema: zodToJsonSchema(CurlRequestArgsSchema) as ToolInput,
+            inputSchema: zodToJsonSchema(CurlRequestArgsSchema as any) as ToolInput,
           },
         ],
       }

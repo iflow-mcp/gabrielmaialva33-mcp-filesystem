@@ -27,7 +27,7 @@ export function getBashToolsSchema() {
         'Execute a Bash command directly with output capture. ' +
         'More flexible than execute_command but still with security restrictions. ' +
         'Allows for direct access to Bash functionality.',
-      inputSchema: zodToJsonSchema(BashExecuteArgsSchema),
+      inputSchema: zodToJsonSchema(BashExecuteArgsSchema as any),
     },
     {
       name: 'bash_pipe',
@@ -35,7 +35,7 @@ export function getBashToolsSchema() {
         'Execute a sequence of Bash commands piped together. ' +
         'Allows for powerful command combinations with pipes. ' +
         'Results include both stdout and stderr.',
-      inputSchema: zodToJsonSchema(BashPipeArgsSchema),
+      inputSchema: zodToJsonSchema(BashPipeArgsSchema as any),
     },
   ]
 }

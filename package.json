@@ -1,5 +1,5 @@
 {
-  "name": "@gabrielmaialva33/mcp-filesystem",
+  "name": "@iflow-mcp/mcp-filesystem",
   "version": "1.6.1",
   "description": "MCP server for secure filesystem access",
   "keywords": [
